@@ -1,0 +1,61 @@
+
+final CIAO migrated code in CVS location:
+Under the head
+      CIAO_AWS_FINAL_CODE
+	  
+There are two EC2 instances for CIAO:
+1) le1ciaoap001 & le1ciaoap002
+Step 1: Open the below URL
+https://aws-console.iairgroup.com  
+
+For UAT IARIAGCloudDeveloper
+For Production  IARIAGAppSupport  
+
+Step 2:After login in AWS console go to EC2 instances
+
+Step 3:Execute below command
+
+For UAT  sudo su -
+For Prod ssh n524275@le1ciaoap001
+
+For ssh we need to enter our id password then 
+Need to get basu access using below command
+
+>basu - root  
+Then provide the login pin + RSA code
+
+Step 4: Stop the Tomcat server.
+service webserver-tomcat stop
+
+Step 5 If you want to re-deploy the project then go to below directory
+cd /webserver/tomcat/appl/
+Take the backup of existing war file and then copy the latest war from s3 bucket using below command
+
+aws s3 cp s3://s3b-ciao-uat-euwe1-app-01/folder_name/ciao.war .
+
+
+
+Step 6: Provide the permission for the war file using below command
+chown wgadmin:wgadmin ciao.war
+chmod 755 ciao.war
+
+Step 7: Start the tomcat server 
+service webserver-tomcat start
+
+Step 8:Provide the permission for the ciao folder using below command in same directory (cd /webserver/tomcat/appl/)
+find ciao -type f -exec chmod 755 {} \;
+find ciao -type d -exec chmod 755 {} \;
+
+Step 9: Then Check the application using ping url.
+https://nx-thinclients-ciao.baplc.com/ciao/ciaoapps
+
+
+
+
+To download log/war file from AWS instances:
+
+For logs download :
+aws s3 cp /webserver/tomcat/logs/ciao.log s3://s3b-ciao-prd-euwe1-app-01/ciaologs/folder_name/
+
+For war file download:
+aws s3 cp /webserver/tomcat/appl/ciao.war s3://s3b-ciao-prd-euwe1-app-01/ciaologs/folder_name/
